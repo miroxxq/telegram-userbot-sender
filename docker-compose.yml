@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  userbot:
+    build: .
+    container_name: telegram-userbot-sender
+    restart: unless-stopped
+    volumes:
+      # Пробрасываем конфиг
+      - ./config:/app/config
+      # Сохраняем сессию между перезапусками контейнера
+      - ./session_data:/app/session_data
+      # Логи
+      - ./logs:/app/logs
+    environment:
+      - TZ=Europe/Moscow
